@@ -1,0 +1,1 @@
+{"default":"media_player.soundbar","targets":[{"entity":"media_player.soundbar","name":"soundbar","short":"vol","state":"paused","level":49,"muted":false,"playing":false},{"entity":"media_player.lg_webos_tv_oled48c1pub","name":"desk","short":"desk","state":"on","level":16,"muted":false,"playing":false}]}

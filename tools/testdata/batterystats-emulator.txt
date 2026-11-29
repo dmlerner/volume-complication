@@ -1,0 +1,62 @@
+Statistics since last charge:
+  System starts: 2, currently on battery: true
+  Estimated battery capacity: 10.0 mAh
+  Last learned battery capacity: 3000 mAh
+  Min learned battery capacity: 3000 mAh
+  Max learned battery capacity: 3000 mAh
+  Time on battery: 11m 28s 817ms (96.6%) realtime, 11m 28s 817ms (100.0%) uptime
+  Time on battery screen off: 0ms (0.0%) realtime, 0ms (0.0%) uptime
+  Time on battery screen doze: 0ms (0.0%)
+  Total run time: 11m 53s 348ms realtime, 11m 53s 348ms uptime
+  Discharge: 0 mAh
+  Screen off discharge: 0 mAh
+  Screen doze discharge: 0 mAh
+  Screen on discharge: 0 mAh
+  Device light doze discharge: 0 mAh
+  Device deep doze discharge: 0 mAh
+  Estimated power use (mAh):
+    Capacity: 10.0, Computed drain: 0, actual drain: 0
+    Global
+    screen: 0.0287 apps: 0.0287
+    cpu: 0.0200 apps: 0.0199 duration: 11m 58s 887ms 
+    audio: 0.000138 apps: 0.000136 duration: 5s 26ms 
+    sensors: 0.0256 apps: 0.0256
+    GPU: 0.000915 apps: 0
+  UID 1036: 0.000113 bg: 0.000113
+      cpu=0.000113 cpu:bg=0.000113
+      (on battery, screen on) cpu=0.000109 cpu:bg=0.000109
+      (not on battery, screen on) cpu=0.00000400 cpu:bg=0.00000400
+  UID u0a82: 0.0000860 fg: 0 (763ms) bg: 0 (5s 450ms) cached: 0.0000860 (11m 42s 13ms)
+      cpu=0.0000860 cpu:cached=0.0000860
+      (on battery, screen on) cpu=0.0000850 cpu:cached=0.0000850
+  u0a82:
+    Mobile network: 6.08KB received, 1.97KB sent (packets 12 received, 15 sent)
+    Mobile radio active: 6s 378ms (0.9%) 4x @ 236 mspp
+       Cellular Sleep time:  0ms (0.0%)
+       Cellular Idle time:   0ms (0.0%)
+       Cellular Rx time:     0ms (0.0%)
+       Cellular Tx time:     
+         less than 0dBm:  0ms (0.0%)
+         0dBm to 8dBm:  0ms (0.0%)
+         8dBm to 15dBm:  1ms (0.0%)
+         15dBm to 20dBm:  1ms (0.0%)
+         above 20dBm:  1ms (0.0%)
+    Foreground for: 387ms 
+    Background for: 5s 445ms 
+    Cached for: 11m 22s 613ms 
+    Total running: 11m 28s 445ms 
+    Total cpu time: u=223ms s=120ms 
+    Total cpu time per freq: 133 0 129 0 120 0 72 0
+    Proc com.wristvolume:
+      CPU: 0ms usr + 0ms krn ; 0ms fg
+      3 starts
+    Apk com.wristvolume:
+      Service com.wristvolume.VolumeTileService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 1
+      Service com.wristvolume.VolumeComplicationService:
+        Created for: 0ms uptime
+        Starts: 0, launches: 7
+
+Per process state tracking available: true
+Per process state tracking available: true

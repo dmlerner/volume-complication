@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Speaker on a dark disc. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="#FF263238" android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12,19h6l8,-7v24l-8,-7h-6z" />
+    <path android:fillColor="#FF4FC3F7" android:pathData="M30,18a8,8 0,0 1,0 12l-2,-2a5,5 0,0 0,0 -8z" />
+</vector>

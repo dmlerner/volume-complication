@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# ./run: build, test and install Wrist Volume without putting Gradle output in Google Drive.
+#
+# Gradle's build directories (-PbuildRoot, see build.gradle.kts) and project cache live in $BUILD
+# (default ~/.local/share/volume-complication/build/); Insync never sees them.
+#
+#   ./run build               release APK (debug-signed): prints its path
+#   ./run test                JVM unit tests (set VOL_LIVE=1 for the live read-only HA check as well)
+#   ./run install-emulator    build and install the release APK on emulator-5608 (VolumeW6)
+#   ./run install-watch       WATCH=<serial> ./run install-watch: release APK + speed compile on the watch
+#   ./run shot NAME           screenshot of emulator-5608 to $BUILD/shots/NAME.png
+#   ./run perf pull --serial W     pull + summarise both tiles' on-watch perf logs (tools/perf.py)
+#   ./run battery reset|report --serial W   batterystats window per app, % of capacity a day (tools/battery.py)
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+BUILD="${VOL_BUILD:-$HOME/.local/share/volume-complication/build}"
+EMU="${VOL_EMU:-emulator-5608}"   # our own AVD VolumeW6; never another emulator
+SDK="${ANDROID_HOME:-$HOME/Android/Sdk}"
+export ANDROID_HOME="$SDK" ANDROID_SDK_ROOT="$SDK"
+export PATH="$SDK/platform-tools:$PATH"
+
+# Python tools run in the project's venv (no packages needed beyond what mktoken uses).
+py() {
+  local V="$HOME/.local/share/volume-complication/venv"
+  [ -x "$V/bin/python" ] || python3 -m venv "$V"
+  "$V/bin/python" -I "$@"
+}
+
+gradle() {
+  mkdir -p "$BUILD"
+  (cd "$HERE" && ./gradlew --no-watch-fs --project-cache-dir "$BUILD/project-cache" -PbuildRoot="$BUILD" -Pkotlin.project.persistent.dir="$BUILD/kotlin" "$@")
+}
+
+case "${1:-}" in
+  build)
+    gradle -q :app:assembleRelease
+    ls -1 "$BUILD"/out/app/outputs/apk/release/*.apk
+    ;;
+  test)
+    # VOL_LIVE and VOL_TOKEN_FILE must reach the test JVM, so tell Gradle the inputs changed.
+    gradle :app:testDebugUnitTest ${VOL_LIVE:+--rerun-tasks} -q
+    [ -n "${VOL_LIVE:-}" ] && grep -h "^LIVE" "$BUILD"/out/app/test-results/testDebugUnitTest/TEST-com.wristvolume.LiveHaTest.xml
+    py "$HERE/tools/test_tools.py" -q 2>&1 | tail -1
+    echo "tests green"
+    ;;
+  install-emulator)
+    "$0" build >/dev/null
+    adb -s "$EMU" install -r "$(ls -1 "$BUILD"/out/app/outputs/apk/release/*.apk | head -1)"
+    ;;
+  shot)
+    NAME="${2:?usage: ./run shot NAME}"
+    mkdir -p "$BUILD/shots"
+    adb -s "$EMU" exec-out screencap -p > "$BUILD/shots/$NAME.png"
+    echo "$BUILD/shots/$NAME.png"
+    ;;
+  perf)
+    shift; py "$HERE/tools/perf.py" "$@"
+    ;;
+  battery)
+    shift; py "$HERE/tools/battery.py" "$@"
+    ;;
+  install-watch)
+    # WATCH = the watch's adb serial (connect-watch skill); never another device.
+    WATCH="${WATCH:?usage: WATCH=<serial> ./run install-watch   (serial from connect.sh)}"
+    "$0" build >/dev/null
+    adb -s "$WATCH" install -r "$(ls -1 "$BUILD"/out/app/outputs/apk/release/*.apk | head -1)"
+    adb -s "$WATCH" shell cmd package compile -f -m speed com.wristvolume
+    ;;
+  *)
+    sed -n '2,14p' "$0" >&2
+    exit 1
+    ;;
+esac

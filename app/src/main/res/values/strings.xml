@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wrist Volume</string>
+    <string name="complication_label">Wrist volume</string>
+    <string name="vol_up_label">Vol +</string>
+    <string name="vol_down_label">Vol −</string>
+    <string name="mute_label">Mute</string>
+    <string name="tile_label">Wrist volume</string>
+</resources>
